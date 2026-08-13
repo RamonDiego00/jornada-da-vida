@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Jornada da Vida — Trilha de Inteligência Financeira | UFABC</title>
+<meta name="description" content="Mini-game de educação financeira: tome decisões dos 18 aos 70 anos e descubra o impacto delas no seu futuro. Projeto Extensionista Grupo 04 — UFABC.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ TELA 1: ABERTURA ============ -->
+  <section id="tela-intro" class="tela ativa">
+    <div class="selo">UFABC · Projeto Dirigido · Grupo 04</div>
+
+    <h1 class="titulo-hero">Jornada<br><span>da Vida</span></h1>
+
+    <p class="subtitulo-hero">
+      Você vai atravessar <strong>9 momentos decisivos</strong>, dos 18 aos 70 anos.
+      Em cada um, uma escolha. No fim, o resultado de todas elas.
+    </p>
+
+    <div class="cartao-info">
+      <div class="linha-info">
+        <span class="icone-info">📈</span>
+        <span>Cada decisão altera sua renda, seu patrimônio e sua tranquilidade futura</span>
+      </div>
+      <div class="linha-info">
+        <span class="icone-info">🎁</span>
+        <span>Fez <strong>80% ou mais</strong> dos pontos? Você ganha a <strong>Capa de Cartão com Trava</strong></span>
+      </div>
+      <div class="linha-info">
+        <span class="icone-info">🔁</span>
+        <span>Pode jogar quantas vezes quiser até conquistar o brinde</span>
+      </div>
+    </div>
+
+    <button class="botao-primario" id="btn-comecar">Começar a jornada</button>
+
+    <p class="recorde-intro" id="recorde-intro" hidden></p>
+
+    <footer class="rodape">
+      Trilha de Inteligência Financeira e Investimentos<br>
+      ODS 4 · Educação de Qualidade &nbsp;|&nbsp; ODS 8 · Trabalho Decente &nbsp;|&nbsp; ODS 10 · Redução das Desigualdades
+    </footer>
+  </section>
+
+  <!-- ============ TELA 2: ETAPAS ============ -->
+  <section id="tela-jogo" class="tela">
+
+    <header class="topo">
+      <div class="progresso-trilha" id="progresso-trilha"></div>
+      <div class="painel-status">
+        <div class="status-item">
+          <span class="status-rotulo">Idade</span>
+          <strong class="status-valor" id="status-idade">18</strong>
+        </div>
+        <div class="status-item">
+          <span class="status-rotulo">Patrimônio</span>
+          <strong class="status-valor" id="status-patrimonio">R$ 0</strong>
+        </div>
+        <div class="status-item">
+          <span class="status-rotulo">Pontos</span>
+          <strong class="status-valor" id="status-pontos">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="palco">
+      <div class="etapa-cabecalho">
+        <span class="etapa-contador" id="etapa-contador">Etapa 1 de 9</span>
+        <h2 class="etapa-titulo" id="etapa-titulo"></h2>
+        <span class="etapa-subtitulo" id="etapa-subtitulo"></span>
+      </div>
+
+      <p class="cenario" id="cenario"></p>
+
+      <div class="alternativas" id="alternativas"></div>
+    </main>
+
+    <!-- Feedback pós-escolha -->
+    <div class="cortina" id="cortina" hidden>
+      <div class="painel-feedback" id="painel-feedback">
+        <div class="feedback-cabecalho">
+          <span class="feedback-pontos" id="feedback-pontos"></span>
+          <span class="feedback-selo" id="feedback-selo"></span>
+        </div>
+        <p class="feedback-texto" id="feedback-texto"></p>
+        <div class="feedback-efeitos" id="feedback-efeitos"></div>
+        <button class="botao-primario" id="btn-continuar">Continuar</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ TELA 3: RESULTADO ============ -->
+  <section id="tela-resultado" class="tela">
+
+    <div class="resultado-topo" id="resultado-topo">
+      <span class="resultado-rotulo">Sua jornada aos 70 anos</span>
+      <h2 class="resultado-classificacao" id="resultado-classificacao"></h2>
+      <div class="placar">
+        <span class="placar-numero" id="placar-numero">0</span>
+        <span class="placar-total" id="placar-total">/ 900 pontos</span>
+      </div>
+      <div class="barra-placar"><div class="barra-placar-preenchida" id="barra-placar"></div></div>
+      <p class="resultado-resumo" id="resultado-resumo"></p>
+    </div>
+
+    <!-- Voucher do brinde -->
+    <div class="voucher" id="voucher" hidden>
+      <span class="voucher-titulo">🎁 Voucher Digital de Resgate</span>
+      <span class="voucher-codigo" id="voucher-codigo"></span>
+      <span class="voucher-instrucao">
+        Mostre este código para a equipe do Grupo 04 e retire sua
+        <strong>Capa Protetora de Cartão com Trava Comportamental</strong>.
+      </span>
+    </div>
+
+    <!-- Quase lá -->
+    <div class="quase-la" id="quase-la" hidden>
+      <span class="quase-titulo">Você ainda não atingiu os 80% necessários</span>
+      <span class="quase-texto">
+        Veja abaixo onde as escolhas comprometeram seu futuro e jogue de novo.
+        <strong>Não há limite de tentativas</strong> — o brinde continua disponível.
+      </span>
+    </div>
+
+    <div class="bloco-resultado">
+      <h3 class="bloco-titulo">Evolução do seu patrimônio</h3>
+      <div class="grafico-caixa" id="grafico-caixa"></div>
+      <div class="metricas" id="metricas"></div>
+    </div>
+
+    <div class="bloco-resultado">
+      <h3 class="bloco-titulo">O que cada escolha significou</h3>
+      <div class="retrospectiva" id="retrospectiva"></div>
+    </div>
+
+    <div class="acoes-finais">
+      <button class="botao-primario" id="btn-jogar-de-novo">🔁 Tentar novamente</button>
+      <p class="recorde-final" id="recorde-final"></p>
+    </div>
+
+    <footer class="rodape">
+      <strong>Grupo 04</strong> · Ramon Diego Dos Santos Ferreira · Ingredy Silva Costa · Nicolas Silva Martin<br>
+      Projeto Dirigido (BCS0002-15) — Prof. Dr. Fernando A. Oliveira · UFABC · 2026
+    </footer>
+  </section>
+
+</div>
+
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
